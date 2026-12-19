@@ -107,7 +107,7 @@ class _KeyState extends State<_Key> {
           height: widget.height,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: _down ? p.border : (isDelete ? Colors.transparent : p.surfaceAlt),
+            color: _down ? p.border : (isDelete ? p.border.withValues(alpha: 0) : p.surfaceAlt),
             borderRadius: BorderRadius.circular(16),
           ),
           child: AnimatedScale(

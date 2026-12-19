@@ -187,7 +187,7 @@ class _TechniqueRow extends StatelessWidget {
               width: 24,
               height: 24,
               decoration: BoxDecoration(
-                color: selected ? p.accent : Colors.transparent,
+                color: selected ? p.accent : p.accent.withValues(alpha: 0),
                 shape: BoxShape.circle,
                 border: Border.all(color: selected ? p.accent : p.border, width: 1.6),
               ),

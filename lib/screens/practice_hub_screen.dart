@@ -193,10 +193,28 @@ class _Setting extends StatelessWidget {
           Eyebrow(label),
           const SizedBox(height: 8),
           child,
-          if (note != null) ...[
-            const SizedBox(height: 8),
-            Text(note!, style: Txt.label(context, 12.5).copyWith(color: p.textFaint)),
-          ],
+          if (note != null)
+            AnimatedSize(
+              duration: const Duration(milliseconds: 220),
+              curve: Curves.easeOutCubic,
+              alignment: Alignment.topLeft,
+              child: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 260),
+                // The old note fades out in the first half and the new one in
+                // the second, so the two texts never overlap.
+                switchInCurve: const Interval(0.5, 1, curve: Curves.easeOut),
+                switchOutCurve: const Interval(0.5, 1, curve: Curves.easeIn),
+                layoutBuilder: (current, previous) => Stack(
+                  alignment: Alignment.topLeft,
+                  children: [...previous, ?current],
+                ),
+                child: Padding(
+                  key: ValueKey(note),
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Text(note!, style: Txt.label(context, 12.5).copyWith(color: p.textFaint)),
+                ),
+              ),
+            ),
         ],
       ),
     );
@@ -230,7 +248,9 @@ class _OpsToggle extends StatelessWidget {
                   height: 44,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: selected.contains(op) ? p.accentSoft : Colors.transparent,
+                    // Fade the tint's own alpha: lerping to Colors.transparent (black)
+                    // would pass through grey.
+                    color: selected.contains(op) ? p.accentSoft : p.accentSoft.withValues(alpha: 0),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
                       color: selected.contains(op) ? p.accent.withValues(alpha: 0.6) : p.border,

@@ -12,7 +12,7 @@ recordatorio diario opcional. Está en español y en inglés.
 ```bash
 flutter pub get
 flutter run                 # elige iOS, Android, macOS o Chrome
-flutter test                # 255 tests: generadores en los dos idiomas, estado, flujos y pantallas
+flutter test                # 257 tests: generadores en los dos idiomas, estado, flujos y pantallas
 ```
 
 Para obtener capturas de todas las pantallas (claro, oscuro, móvil pequeño e

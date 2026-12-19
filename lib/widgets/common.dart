@@ -520,6 +520,8 @@ class _RingPainter extends CustomPainter {
 }
 
 /// Pill-shaped segmented control.
+/// Single-choice control. One thumb slides to the selected option, so the
+/// change reads as a movement rather than two pills fading in and out.
 class Segmented<T> extends StatelessWidget {
   const Segmented({
     super.key,
@@ -534,58 +536,93 @@ class Segmented<T> extends StatelessWidget {
   final String Function(T) labelOf;
   final ValueChanged<T> onChanged;
 
+  static const _height = 38.0;
+  static const _duration = Duration(milliseconds: 260);
+
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final index = values.indexOf(selected);
+    // The thumb is raised above the track: white in light mode, a lighter
+    // grey in dark mode, where the surface colour would look sunken.
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final thumb = dark ? Color.alphaBlend(Colors.white.withValues(alpha: 0.09), p.surfaceAlt) : p.surface;
+    final thumbBorder = dark ? Colors.white.withValues(alpha: 0.07) : p.border;
     return Container(
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
         color: p.surfaceAlt,
         borderRadius: BorderRadius.circular(14),
       ),
-      child: Row(
-        children: [
-          for (final v in values)
-            Expanded(
-              child: Pressable(
-                scale: 0.96,
-                onTap: () => onChanged(v),
-                semanticLabel: labelOf(v),
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 200),
-                  curve: Curves.easeOut,
-                  height: 38,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: v == selected ? p.surface : Colors.transparent,
-                    borderRadius: BorderRadius.circular(10),
-                    // A hairline keeps the white segment distinct from the warm track.
-                    border: Border.all(color: v == selected ? p.border : Colors.transparent),
-                    boxShadow: v == selected
-                        ? [
-                            BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.06),
-                              blurRadius: 6,
-                              offset: const Offset(0, 1),
-                            ),
-                          ]
-                        : null,
-                  ),
-                  child: Text(
-                    labelOf(v),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontFamily: AppFonts.sans,
-                      fontSize: 13.5,
-                      fontWeight: v == selected ? FontWeight.w600 : FontWeight.w500,
-                      color: v == selected ? p.text : p.textMuted,
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final width = box.maxWidth / values.length;
+          return SizedBox(
+            height: _height,
+            child: Stack(
+              children: [
+                AnimatedPositioned(
+                  key: const ValueKey('segmented-thumb'),
+                  duration: _duration,
+                  curve: Curves.easeOutCubic,
+                  left: width * math.max(index, 0),
+                  top: 0,
+                  width: width,
+                  height: _height,
+                  child: AnimatedOpacity(
+                    duration: _duration,
+                    opacity: index < 0 ? 0 : 1,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: thumb,
+                        borderRadius: BorderRadius.circular(10),
+                        // A hairline keeps the thumb distinct from the track.
+                        border: Border.all(color: thumbBorder),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.06),
+                            blurRadius: 6,
+                            offset: const Offset(0, 1),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
-              ),
+                Row(
+                  children: [
+                    for (final v in values)
+                      Expanded(
+                        child: Semantics(
+                          button: true,
+                          selected: v == selected,
+                          label: labelOf(v),
+                          excludeSemantics: true,
+                          child: GestureDetector(
+                            behavior: HitTestBehavior.opaque,
+                            onTap: v == selected ? null : () => onChanged(v),
+                            child: Center(
+                              child: AnimatedDefaultTextStyle(
+                                duration: _duration,
+                                curve: Curves.easeOutCubic,
+                                style: TextStyle(
+                                  fontFamily: AppFonts.sans,
+                                  fontSize: 13.5,
+                                  fontWeight: FontWeight.w600,
+                                  color: v == selected ? p.text : p.textMuted,
+                                ),
+                                child: Text(labelOf(v), maxLines: 1, overflow: TextOverflow.ellipsis),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ],
             ),
-        ],
+          );
+        },
       ),
     );
   }
