@@ -1,4 +1,4 @@
-# QuickCalc
+# Velox
 
 Aplicación de Flutter para aprender y practicar cálculo mental. Reúne 25 métodos
 (Arthur Benjamin, matemáticas védicas, Trachtenberg, los trucos más difundidos en

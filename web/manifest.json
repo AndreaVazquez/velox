@@ -1,6 +1,6 @@
 {
-    "name": "QuickCalc",
-    "short_name": "QuickCalc",
+    "name": "Velox",
+    "short_name": "Velox",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#F6F4EF",

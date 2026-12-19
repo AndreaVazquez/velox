@@ -1,7 +1,7 @@
-name: quickcalc
+name: velox
 description: "Cálculo mental rápido: lecciones y práctica"
 publish_to: 'none'
-version: 1.4.0+5
+version: 1.4.1+6
 
 environment:
   sdk: ^3.10.4

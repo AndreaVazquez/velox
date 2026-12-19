@@ -5,22 +5,22 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:quickcalc/data/curriculum.dart';
-import 'package:quickcalc/data/models.dart';
-import 'package:quickcalc/data/sprint.dart';
-import 'package:quickcalc/data/techniques/atajos.dart';
-import 'package:quickcalc/l10n/lang.dart';
-import 'package:quickcalc/screens/learn_screen.dart';
-import 'package:quickcalc/screens/lesson_screen.dart';
-import 'package:quickcalc/screens/practice_screen.dart';
-import 'package:quickcalc/screens/results_screen.dart';
-import 'package:quickcalc/screens/settings_screen.dart';
-import 'package:quickcalc/screens/sprint_screen.dart';
-import 'package:quickcalc/state/app_state.dart';
-import 'package:quickcalc/state/session.dart';
-import 'package:quickcalc/state/session_spec.dart';
-import 'package:quickcalc/widgets/common.dart';
-import 'package:quickcalc/widgets/keypad.dart';
+import 'package:velox/data/curriculum.dart';
+import 'package:velox/data/models.dart';
+import 'package:velox/data/sprint.dart';
+import 'package:velox/data/techniques/atajos.dart';
+import 'package:velox/l10n/lang.dart';
+import 'package:velox/screens/learn_screen.dart';
+import 'package:velox/screens/lesson_screen.dart';
+import 'package:velox/screens/practice_screen.dart';
+import 'package:velox/screens/results_screen.dart';
+import 'package:velox/screens/settings_screen.dart';
+import 'package:velox/screens/sprint_screen.dart';
+import 'package:velox/state/app_state.dart';
+import 'package:velox/state/session.dart';
+import 'package:velox/state/session_spec.dart';
+import 'package:velox/widgets/common.dart';
+import 'package:velox/widgets/keypad.dart';
 
 import 'helpers.dart';
 

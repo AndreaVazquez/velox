@@ -5,11 +5,11 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:quickcalc/app.dart';
-import 'package:quickcalc/l10n/app_localizations.dart';
-import 'package:quickcalc/l10n/lang.dart';
-import 'package:quickcalc/state/app_state.dart';
-import 'package:quickcalc/state/reminders.dart';
+import 'package:velox/app.dart';
+import 'package:velox/l10n/app_localizations.dart';
+import 'package:velox/l10n/lang.dart';
+import 'package:velox/state/app_state.dart';
+import 'package:velox/state/reminders.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Loads the real fonts so text renders as in the app instead of as boxes.
@@ -50,7 +50,7 @@ Future<void> pumpApp(WidgetTester tester, AppState state, {Size size = const Siz
   tester.view.physicalSize = size * 3;
   tester.view.devicePixelRatio = 3;
   addTearDown(tester.view.reset);
-  await tester.pumpWidget(RepaintBoundary(key: shotKey, child: QuickCalcApp(state: state)));
+  await tester.pumpWidget(RepaintBoundary(key: shotKey, child: VeloxApp(state: state)));
   await tester.pump(const Duration(milliseconds: 600));
 }
 

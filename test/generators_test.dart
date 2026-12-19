@@ -2,11 +2,11 @@ import 'dart:math';
 import 'dart:ui' show Locale;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:quickcalc/core/format.dart';
-import 'package:quickcalc/data/curriculum.dart';
-import 'package:quickcalc/data/models.dart';
-import 'package:quickcalc/data/sprint.dart';
-import 'package:quickcalc/l10n/lang.dart';
+import 'package:velox/core/format.dart';
+import 'package:velox/data/curriculum.dart';
+import 'package:velox/data/models.dart';
+import 'package:velox/data/sprint.dart';
+import 'package:velox/l10n/lang.dart';
 
 /// Evaluates the question text directly, independently of the technique.
 /// Questions are first brought to one canonical form ("€12", "15%", "of",

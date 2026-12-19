@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "QuickCalc",
+  "appTitle": "Velox",
   "navToday": "Today",
   "navLessons": "Lessons",
   "navPractice": "Practice",
@@ -163,7 +163,7 @@
   "reminderOn": "At {time}, if you haven't practiced that day",
   "reminderOff": "One notification a day to keep your streak going",
   "reminderTime": "Time",
-  "notificationsBlocked": "Notifications for QuickCalc are turned off. You can turn them on in your system settings.",
+  "notificationsBlocked": "Notifications for Velox are turned off. You can turn them on in your system settings.",
   "vibration": "Vibration",
   "vibrationInfo": "On key presses and on right or wrong answers",
   "about": "About",

@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'QuickCalc';
+  String get appTitle => 'Velox';
 
   @override
   String get navToday => 'Today';
@@ -671,7 +671,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationsBlocked =>
-      'Notifications for QuickCalc are turned off. You can turn them on in your system settings.';
+      'Notifications for Velox are turned off. You can turn them on in your system settings.';
 
   @override
   String get vibration => 'Vibration';

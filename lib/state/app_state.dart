@@ -16,7 +16,7 @@ import 'reminders.dart';
 import 'session.dart';
 import 'session_builder.dart';
 
-const _storageKey = 'quickcalc.state.v1';
+const _storageKey = 'velox.state.v1';
 
 /// Days until the next review for each Leitner box.
 const reviewIntervals = [0, 1, 2, 4, 7, 15, 30];
@@ -453,7 +453,7 @@ class AppState extends ChangeNotifier {
       );
       await r.replace(times, lookupAppLocalizations(Locale(lang.name)));
     } catch (e) {
-      debugPrint('QuickCalc: could not schedule reminders ($e)');
+      debugPrint('Velox: could not schedule reminders ($e)');
     }
   }
 
@@ -513,7 +513,7 @@ class AppState extends ChangeNotifier {
       activeDays.addAll((j['days'] as List<dynamic>? ?? const []).cast<String>());
       sprintBest.addAll((j['best'] as Map<String, dynamic>? ?? const {}).cast<String, int>());
     } catch (e) {
-      debugPrint('QuickCalc: could not read saved progress ($e)');
+      debugPrint('Velox: could not read saved progress ($e)');
     }
   }
 

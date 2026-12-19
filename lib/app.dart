@@ -9,16 +9,16 @@ import 'screens/progress_screen.dart';
 import 'state/app_state.dart';
 import 'theme/app_theme.dart';
 
-class QuickCalcApp extends StatefulWidget {
-  const QuickCalcApp({super.key, required this.state});
+class VeloxApp extends StatefulWidget {
+  const VeloxApp({super.key, required this.state});
 
   final AppState state;
 
   @override
-  State<QuickCalcApp> createState() => _QuickCalcAppState();
+  State<VeloxApp> createState() => _VeloxAppState();
 }
 
-class _QuickCalcAppState extends State<QuickCalcApp> with WidgetsBindingObserver {
+class _VeloxAppState extends State<VeloxApp> with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();

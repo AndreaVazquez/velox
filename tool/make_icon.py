@@ -1,4 +1,4 @@
-"""QuickCalc icon: a multiplication sign with speed lines, drawn at 4x and downsampled.
+"""Velox icon: a multiplication sign with speed lines, drawn at 4x and downsampled.
 
 Usage: python3 tool/make_icon.py assets/icon android/app/src/main/res
 then: dart run flutter_launcher_icons

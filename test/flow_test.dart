@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:quickcalc/core/format.dart';
-import 'package:quickcalc/data/curriculum.dart';
-import 'package:quickcalc/data/models.dart';
-import 'package:quickcalc/l10n/lang.dart';
-import 'package:quickcalc/screens/practice_screen.dart';
-import 'package:quickcalc/widgets/keypad.dart';
+import 'package:velox/core/format.dart';
+import 'package:velox/data/curriculum.dart';
+import 'package:velox/data/models.dart';
+import 'package:velox/l10n/lang.dart';
+import 'package:velox/screens/practice_screen.dart';
+import 'package:velox/widgets/keypad.dart';
 
 import 'helpers.dart';
 

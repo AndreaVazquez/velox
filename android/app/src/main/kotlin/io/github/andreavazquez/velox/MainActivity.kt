@@ -1,4 +1,4 @@
-package com.quickcalc.quickcalc
+package io.github.andreavazquez.velox
 
 import io.flutter.embedding.android.FlutterActivity
 

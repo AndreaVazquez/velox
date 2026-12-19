@@ -1,12 +1,12 @@
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:quickcalc/data/curriculum.dart';
-import 'package:quickcalc/data/models.dart';
-import 'package:quickcalc/l10n/lang.dart';
-import 'package:quickcalc/state/app_state.dart';
-import 'package:quickcalc/state/reminders.dart';
-import 'package:quickcalc/state/session.dart';
+import 'package:velox/data/curriculum.dart';
+import 'package:velox/data/models.dart';
+import 'package:velox/l10n/lang.dart';
+import 'package:velox/state/app_state.dart';
+import 'package:velox/state/reminders.dart';
+import 'package:velox/state/session.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'helpers.dart';

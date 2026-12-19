@@ -89,7 +89,7 @@ class LocalNotificationReminders implements Reminders {
       );
       return LocalNotificationReminders._(plugin);
     } catch (e) {
-      debugPrint('QuickCalc: reminders unavailable ($e)');
+      debugPrint('Velox: reminders unavailable ($e)');
       return null;
     }
   }

@@ -101,7 +101,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In es, this message translates to:
-  /// **'QuickCalc'**
+  /// **'Velox'**
   String get appTitle;
 
   /// No description provided for @navToday.
@@ -1079,7 +1079,7 @@ abstract class AppLocalizations {
   /// No description provided for @notificationsBlocked.
   ///
   /// In es, this message translates to:
-  /// **'Las notificaciones de QuickCalc están desactivadas. Puedes activarlas en los ajustes del sistema.'**
+  /// **'Las notificaciones de Velox están desactivadas. Puedes activarlas en los ajustes del sistema.'**
   String get notificationsBlocked;
 
   /// No description provided for @vibration.

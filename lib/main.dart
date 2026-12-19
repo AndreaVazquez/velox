@@ -13,7 +13,7 @@ Future<void> main() async {
     yield LicenseEntryWithLineBreaks(const ['Inter'], text);
   });
   final state = await AppState.load();
-  runApp(QuickCalcApp(state: state));
+  runApp(VeloxApp(state: state));
   // Notifications are set up after the first frame so they never delay it.
   state.attachReminders(await LocalNotificationReminders.create());
 }
