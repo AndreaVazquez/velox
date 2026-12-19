@@ -7,6 +7,7 @@ import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 import 'lesson_screen.dart';
+import 'placement_screen.dart';
 
 void openLesson(BuildContext context, Technique t) =>
     Navigator.of(context).push(fadeRoute<void>(LessonScreen(technique: t)));
@@ -43,6 +44,25 @@ class LearnScreen extends StatelessWidget {
                 ),
               ],
             ),
+            const SizedBox(height: 14),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Pressable(
+                scale: 0.97,
+                onTap: () => Navigator.of(context).push(fadeRoute<void>(const PlacementScreen())),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 4),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.flag_rounded, size: 18, color: p.accent),
+                      const SizedBox(width: 6),
+                      Text(context.l10n.placementLink, style: Txt.title(context, 14.5).copyWith(color: p.accent)),
+                    ],
+                  ),
+                ),
+              ),
+            ),
             for (final m in modules) ...[
               const SizedBox(height: 36),
               _ModuleHeader(module: m),
@@ -53,7 +73,7 @@ class LearnScreen extends StatelessWidget {
                   leading: TechniqueBadge(m.techniques[i], size: 44),
                   title: m.techniques[i].title,
                   subtitle: m.techniques[i].tagline,
-                  trailing: StarRow(count: state.starsFor(m.techniques[i].id), size: 13),
+                  trailing: _Status(technique: m.techniques[i]),
                   onTap: () => openLesson(context, m.techniques[i]),
                 ),
               ],
@@ -103,5 +123,28 @@ class _ModuleHeader extends StatelessWidget {
         Text(module.description, style: Txt.label(context, 13.5)),
       ],
     );
+  }
+}
+
+/// Stars earned, or a check for a technique placed out in the placement test.
+class _Status extends StatelessWidget {
+  const _Status({required this.technique});
+
+  final Technique technique;
+
+  @override
+  Widget build(BuildContext context) {
+    final state = AppScope.of(context);
+    final progress = state.progressOf(technique.id);
+    if (progress.stars == 0 && progress.placed) {
+      return Tooltip(
+        message: context.l10n.placedBadge,
+        child: Semantics(
+          label: context.l10n.placedBadge,
+          child: Icon(Icons.check_circle_rounded, size: 18, color: context.palette.success),
+        ),
+      );
+    }
+    return StarRow(count: progress.stars, size: 13);
   }
 }

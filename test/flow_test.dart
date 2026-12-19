@@ -3,8 +3,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:velox/core/format.dart';
 import 'package:velox/data/curriculum.dart';
 import 'package:velox/data/models.dart';
+import 'package:velox/data/sprint.dart';
 import 'package:velox/l10n/lang.dart';
+import 'package:velox/screens/placement_screen.dart';
 import 'package:velox/screens/practice_screen.dart';
+import 'package:velox/screens/sprint_screen.dart';
 import 'package:velox/widgets/keypad.dart';
 
 import 'helpers.dart';
@@ -96,7 +99,8 @@ void main() {
 
     await tapText(tester, 'Terminar');
     await frames(tester, 1000);
-    expect(find.text('Buenos días'), findsOneWidget);
+    // Back on Today, which now suggests the second technique.
+    expect(find.text('Siguiente lección'), findsOneWidget);
     expect(find.text(allTechniques[1].title), findsWidgets);
     expect(state.todayCorrect, 9);
   });
@@ -187,5 +191,72 @@ void main() {
     expect(find.text('Idioma'), findsOneWidget);
     expect(state.language, Lang.es);
     expect(t.title, 'Complementos a 100 y a 1000');
+  });
+
+  testWidgets('placement test: two known techniques, then a module skipped after two misses', (tester) async {
+    final state = await freshState(clock: () => DateTime(2026, 12, 19, 10));
+    await pumpApp(tester, state);
+    await tapText(tester, 'Prueba de nivel');
+    await frames(tester, 600);
+    expect(find.text('Como mucho, 25 preguntas.'), findsOneWidget);
+    await tapText(tester, 'Empezar');
+    await frames(tester, 400);
+
+    Problem current() => tester.state<PlacementScreenState>(find.byType(PlacementScreen)).currentProblem!;
+    expect(current().techniqueId, 'suma_izq');
+    for (var i = 0; i < 2; i++) {
+      await typeOnKeypad(tester, typed(current()));
+      await frames(tester, 900);
+    }
+    expect(current().techniqueId, 'resta_comp');
+    await tapText(tester, 'No lo sé');
+    await frames(tester, 300);
+    await tapText(tester, 'No lo sé');
+    await frames(tester, 300);
+    // Two misses in a row: the last technique of module 1 is not asked.
+    expect(current().techniqueId, 'por_partes');
+    while (find.text('No lo sé').evaluate().isNotEmpty) {
+      await tapText(tester, 'No lo sé');
+      await frames(tester, 300);
+    }
+
+    expect(find.text('Tu punto de partida'), findsOneWidget);
+    expect(find.text('técnicas que ya dominas'), findsOneWidget);
+    expect(find.text('Sin preguntar'), findsWidgets);
+    expect(state.placementDone, isTrue);
+    expect(state.progressOf('suma_izq').placed, isTrue);
+    expect(state.progressOf('restar_compensando').placed, isFalse);
+    expect(state.nextLesson?.id, 'resta_comp');
+
+    await tapText(tester, 'Empezar la lección');
+    await frames(tester, 900);
+    expect(find.text(techniqueById('resta_comp').intro), findsOneWidget);
+  });
+
+  testWidgets('a technique drill: one module, decimal answers and a review list', (tester) async {
+    final state = await freshState(clock: () => DateTime(2026, 12, 19, 18));
+    state.setLastSprint(const SprintConfig(kind: SprintKind.techniques, source: 'division'));
+    await pumpApp(tester, state);
+    await tapText(tester, 'Práctica');
+    await frames(tester, 400);
+    expect(find.text('Qué técnicas'), findsOneWidget);
+    await tapText(tester, 'Empezar');
+    await frames(tester, 3900);
+
+    Problem current() => tester.state<SprintScreenState>(find.byType(SprintScreen)).currentProblem;
+    for (var i = 0; i < 4; i++) {
+      final p = current();
+      expect(['division_izq', 'entre_cinco', 'prueba_nueve'], contains(p.techniqueId));
+      await typeOnKeypad(tester, typed(p));
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    await tapText(tester, 'Pasar');
+    await tester.pump(const Duration(milliseconds: 100));
+    await frames(tester, 62000);
+
+    expect(find.text('Otra vez'), findsOneWidget);
+    expect(find.text('Para revisar'), findsOneWidget);
+    expect(find.text('La pasaste'), findsOneWidget);
+    expect(state.sprintRecord(state.lastSprint), 4);
   });
 }

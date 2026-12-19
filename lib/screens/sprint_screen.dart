@@ -16,6 +16,7 @@ import '../widgets/common.dart';
 import '../widgets/keypad.dart';
 import '../widgets/math_text.dart';
 import '../widgets/practice_widgets.dart';
+import '../widgets/step_list.dart';
 
 enum _Stage { countdown, running, done }
 
@@ -26,10 +27,10 @@ class SprintScreen extends StatefulWidget {
   final SprintConfig config;
 
   @override
-  State<SprintScreen> createState() => _SprintScreenState();
+  State<SprintScreen> createState() => SprintScreenState();
 }
 
-class _SprintScreenState extends State<SprintScreen> with SingleTickerProviderStateMixin {
+class SprintScreenState extends State<SprintScreen> with SingleTickerProviderStateMixin {
   final _rng = Random();
   final _attempts = <Attempt>[];
   final _focus = FocusNode(debugLabel: 'sprint');
@@ -42,13 +43,22 @@ class _SprintScreenState extends State<SprintScreen> with SingleTickerProviderSt
   int _problemStartMs = 0;
   _Stage _stage = _Stage.countdown;
   int _countdown = 3;
-  late Problem _problem = sprintProblem(_rng, widget.config);
+  /// Techniques of a technique drill, each with the level to ask it at.
+  late final List<(Technique, int)> _pool = AppScope.read(context).sprintTechniques(widget.config);
+  late Problem _problem = _generate();
   String _input = '';
   int _flash = 0;
   RecordOutcome? _outcome;
   SessionResult? _result;
 
   AppState get _state => AppScope.read(context);
+
+  @visibleForTesting
+  Problem get currentProblem => _problem;
+
+  Problem _generate() => widget.config.kind == SprintKind.techniques
+      ? sprintTechniqueProblem(_rng, _pool)
+      : sprintProblem(_rng, widget.config);
   int get _totalMs => widget.config.seconds * 1000;
   int get _remainingMs => max(0, _totalMs - _elapsedMs);
   int get _problemMs => _elapsedMs - _problemStartMs;
@@ -94,9 +104,9 @@ class _SprintScreenState extends State<SprintScreen> with SingleTickerProviderSt
   }
 
   void _nextProblem() {
-    var next = sprintProblem(_rng, widget.config);
+    var next = _generate();
     for (var i = 0; i < 5 && next.question == _problem.question; i++) {
-      next = sprintProblem(_rng, widget.config);
+      next = _generate();
     }
     _problem = next;
     _input = '';
@@ -109,12 +119,14 @@ class _SprintScreenState extends State<SprintScreen> with SingleTickerProviderSt
     setState(() {
       if (key == kDeleteKey) {
         if (_input.isNotEmpty) _input = _input.substring(0, _input.length - 1);
-      } else if (key != ',' && _input.length < 8) {
+      } else if (key == ',') {
+        if (_problem.decimalInput && !_input.contains(',')) _input = _input.isEmpty ? '0,' : '$_input,';
+      } else if (_input.replaceAll(',', '').length < 10) {
         _input = _input == '0' ? key : '$_input$key';
       }
     });
     final value = parseTyped(_input);
-    if (value != null && sameValue(value, _problem.answer)) {
+    if (value != null && !_input.endsWith(',') && sameValue(value, _problem.answer)) {
       _attempts.add(Attempt(
         problem: _problem,
         given: _input,
@@ -198,6 +210,10 @@ class _SprintScreenState extends State<SprintScreen> with SingleTickerProviderSt
     final ch = event.character;
     if (ch != null && ch.length == 1 && '0123456789'.contains(ch)) {
       _onKey(ch);
+      return KeyEventResult.handled;
+    }
+    if (ch == ',' || ch == '.') {
+      _onKey(',');
       return KeyEventResult.handled;
     }
     return KeyEventResult.ignored;
@@ -297,6 +313,18 @@ class _SprintScreenState extends State<SprintScreen> with SingleTickerProviderSt
                     ),
                   ),
                   const SizedBox(height: 24),
+                  if (_problem.prompt != null) ...[
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 28),
+                      child: Text(
+                        typo(_problem.prompt!),
+                        textAlign: TextAlign.center,
+                        maxLines: 3,
+                        style: Txt.muted(context, 14.5),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                  ],
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 24),
                     child: FittedBox(
@@ -308,7 +336,7 @@ class _SprintScreenState extends State<SprintScreen> with SingleTickerProviderSt
                     ),
                   ),
                   const SizedBox(height: 22),
-                  AnswerField(input: _input, state: AnswerState.typing),
+                  AnswerField(input: _input, suffix: _problem.suffix, state: AnswerState.typing),
                 ],
               ),
             ),
@@ -327,7 +355,7 @@ class _SprintScreenState extends State<SprintScreen> with SingleTickerProviderSt
                     ],
                   ),
                   const SizedBox(height: 14),
-                  Keypad(onKey: _onKey, keyHeight: keyHeight),
+                  Keypad(onKey: _onKey, decimal: _problem.decimalInput, keyHeight: keyHeight),
                 ],
               ),
             ),
@@ -401,6 +429,11 @@ class _SprintResults extends StatelessWidget {
     final previous = outcome.previousBest;
     final record = score > 0 && (previous == null || score > previous);
     final perMinute = score * 60 / config.seconds;
+    // Everything skipped, then the three slowest correct answers.
+    final skipped = result.attempts.where((a) => a.skipped).take(6).toList();
+    final slowest = (result.attempts.where((a) => a.correct).toList()..sort((a, b) => b.ms.compareTo(a.ms)))
+        .take(3)
+        .toList();
     return ListView(
       padding: const EdgeInsets.fromLTRB(24, 40, 24, 28),
       children: [
@@ -455,6 +488,15 @@ class _SprintResults extends StatelessWidget {
             _cell(context, '${result.skipped}', l.skippedWord(result.skipped)),
           ],
         ),
+        if (skipped.isNotEmpty || slowest.isNotEmpty) ...[
+          const SizedBox(height: 32),
+          SectionTitle(l.toReview),
+          const SizedBox(height: 4),
+          for (final (i, a) in [...skipped, ...slowest].indexed) ...[
+            if (i > 0) const Hairline(),
+            _ReviewTile(attempt: a),
+          ],
+        ],
         const SizedBox(height: 32),
         AppButton(
           label: l.again,
@@ -482,4 +524,82 @@ class _SprintResults extends StatelessWidget {
           ],
         ),
       );
+}
+
+/// A skipped or slow exercise, solved; tapping it shows the steps when the
+/// exercise comes from a technique.
+class _ReviewTile extends StatefulWidget {
+  const _ReviewTile({required this.attempt});
+
+  final Attempt attempt;
+
+  @override
+  State<_ReviewTile> createState() => _ReviewTileState();
+}
+
+class _ReviewTileState extends State<_ReviewTile> {
+  bool _open = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final l = context.l10n;
+    final a = widget.attempt;
+    final steps = a.problem.steps;
+    final note = a.skipped ? l.sprintSkippedRow : l.sprintSlowRow(fmtSeconds(a.ms));
+    return Pressable(
+      scale: 0.985,
+      onTap: steps.isEmpty ? null : () => setState(() => _open = !_open),
+      semanticLabel: '${MathText.plain(solvedSource(a.problem))}. $note',
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
+                        child: MathText(
+                          solvedSource(a.problem),
+                          style: Txt.number(context, 19, weight: FontWeight.w500),
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        note,
+                        style: Txt.label(context, 12.5).copyWith(color: a.skipped ? p.error : p.textMuted),
+                      ),
+                    ],
+                  ),
+                ),
+                if (steps.isNotEmpty)
+                  AnimatedRotation(
+                    turns: _open ? 0.5 : 0,
+                    duration: const Duration(milliseconds: 200),
+                    child: Icon(Icons.expand_more_rounded, color: p.textFaint),
+                  ),
+              ],
+            ),
+            AnimatedSize(
+              duration: const Duration(milliseconds: 240),
+              curve: Curves.easeOutCubic,
+              alignment: Alignment.topCenter,
+              child: _open
+                  ? Padding(
+                      padding: const EdgeInsets.only(top: 14, right: 6),
+                      child: StepList(steps: steps, mathSize: 16, animate: false),
+                    )
+                  : const SizedBox(width: double.infinity),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }

@@ -71,7 +71,8 @@ class TechniqueProgress {
       ..lastPracticed = j['last'] as String?
       ..answered = j['n'] as int? ?? 0
       ..correct = j['ok'] as int? ?? 0
-      ..correctMs = j['ms'] as int? ?? 0;
+      ..correctMs = j['ms'] as int? ?? 0
+      ..placed = j['placed'] as bool? ?? false;
     final best = j['best'] as Map<String, dynamic>? ?? const {};
     for (final e in best.entries) {
       p.best[int.parse(e.key)] = LevelBest.fromJson(e.value as Map<String, dynamic>);
@@ -88,19 +89,27 @@ class TechniqueProgress {
   int correct = 0;
   int correctMs = 0;
 
+  /// Answered well in the placement test, so its lesson can be skipped.
+  bool placed = false;
+
   bool passed(int level) => best[level]?.passed ?? false;
   int get stars => [1, 2, 3].where(passed).length;
 
   /// Highest level passed, or 0.
   int get masteredLevel => [3, 2, 1].firstWhere(passed, orElse: () => 0);
 
-  /// The level we suggest practising next.
+  /// The level we suggest practising next. The placement test asks at
+  /// level 2, so a technique placed there starts at level 2.
   int get suggestedLevel {
     for (final l in [1, 2, 3]) {
+      if (l == 1 && placed) continue;
       if (!passed(l)) return l;
     }
     return 3;
   }
+
+  /// The level the user can already handle, for reviews and timed drills.
+  int get workingLevel => max(masteredLevel, placed ? 2 : 1);
 
   bool get practiced => answered > 0;
   double get accuracy => answered == 0 ? 0 : correct / answered;
@@ -114,6 +123,7 @@ class TechniqueProgress {
         'n': answered,
         'ok': correct,
         'ms': correctMs,
+        if (placed) 'placed': true,
         'best': {for (final e in best.entries) '${e.key}': e.value.toJson()},
       };
 }
@@ -185,9 +195,10 @@ class AppState extends ChangeNotifier {
 
   /// Null where notifications are not available, as in tests.
   Reminders? reminders;
-  SprintConfig lastSprint = const SprintConfig(
-    ops: {SprintOp.add, SprintOp.sub, SprintOp.mul, SprintOp.div},
-  );
+  SprintConfig lastSprint = const SprintConfig();
+
+  /// Day the placement test was last completed, if ever.
+  String? placementDay;
 
   final Map<String, TechniqueProgress> _progress = {};
   final List<HistoryEntry> history = [];
@@ -272,10 +283,13 @@ class AppState extends ChangeNotifier {
     return daysBetween(parseDay(today), parseDay(p.nextReview!)).clamp(0, 999);
   }
 
-  /// First technique without stars; then the first one not fully mastered.
+  bool get placementDone => placementDay != null;
+
+  /// First technique without stars that the placement test did not cover;
+  /// then the first one not fully mastered.
   Technique? get nextLesson {
     for (final t in allTechniques) {
-      if (starsFor(t.id) == 0) return t;
+      if (starsFor(t.id) == 0 && !progressOf(t.id).placed) return t;
     }
     for (final t in allTechniques) {
       if (starsFor(t.id) < 3) return t;
@@ -284,6 +298,16 @@ class AppState extends ChangeNotifier {
   }
 
   int? sprintRecord(SprintConfig c) => sprintBest[c.key];
+
+  /// The techniques of a technique drill, each at the level the user handles.
+  /// With nothing practised yet, the drill uses the first module.
+  List<(Technique, int)> sprintTechniques(SprintConfig c) {
+    final practiced = practicedTechniques;
+    final list = c.source == kPracticedSource
+        ? (practiced.isEmpty ? modules.first.techniques : practiced)
+        : (maybeModule(c.source) ?? modules.first).techniques;
+    return [for (final t in list) (t, progressOf(t.id).workingLevel)];
+  }
 
   List<HistoryEntry> sprintHistory(String key) =>
       history.where((h) => h.mode == SessionMode.sprint && h.sprintKey == key).toList();
@@ -302,7 +326,7 @@ class AppState extends ChangeNotifier {
       pool.addAll(extra.take(3 - pool.length));
     }
     return buildMixedSession(r, [
-      for (final t in pool) (t, max(1, progressOf(t.id).masteredLevel)),
+      for (final t in pool) (t, progressOf(t.id).workingLevel),
     ], count);
   }
 
@@ -364,6 +388,33 @@ class AppState extends ChangeNotifier {
     notifyListeners();
     unawaited(syncReminders());
     return outcome;
+  }
+
+  /// Applies the placement test. Each technique in [knownMs] (with the time
+  /// of its correct answer) skips its lesson and enters the review schedule
+  /// two days out; techniques that were missed are left untouched.
+  void recordPlacement(Map<String, int> knownMs) {
+    final day = today;
+    placementDay = day;
+    for (final e in knownMs.entries) {
+      final p = _progress.putIfAbsent(e.key, TechniqueProgress.new)
+        ..placed = true
+        ..answered += 1
+        ..correct += 1
+        ..correctMs += e.value
+        ..lastPracticed = day;
+      if (p.box < 2) {
+        p.box = 2;
+        p.nextReview = dayKey(addDays(parseDay(day), reviewIntervals[2]));
+      }
+    }
+    if (knownMs.isNotEmpty) {
+      activeDays.add(day);
+      dailyCorrect[day] = (dailyCorrect[day] ?? 0) + knownMs.length;
+    }
+    _save();
+    notifyListeners();
+    unawaited(syncReminders());
   }
 
   /// Leitner scheduling: a good session moves the technique to the next box
@@ -469,6 +520,7 @@ class AppState extends ChangeNotifier {
     dailyCorrect.clear();
     activeDays.clear();
     sprintBest.clear();
+    placementDay = null;
     _save();
     notifyListeners();
     await syncReminders();
@@ -498,6 +550,7 @@ class AppState extends ChangeNotifier {
       dailyGoal = j['goal'] as int? ?? 20;
       language = Lang.values.where((l) => l.name == j['lang']).firstOrNull;
       remindersOn = j['remind'] as bool? ?? false;
+      placementDay = j['placement'] as String?;
       reminderMinutes = j['remindAt'] as int? ?? 19 * 60;
       final sprint = SprintConfig.fromKey(j['sprint'] as String? ?? '');
       if (sprint != null) lastSprint = sprint;
@@ -525,6 +578,7 @@ class AppState extends ChangeNotifier {
       'lang': language?.name,
       'remind': remindersOn,
       'remindAt': reminderMinutes,
+      'placement': placementDay,
       'sprint': lastSprint.key,
       'progress': {for (final e in _progress.entries) e.key: e.value.toJson()},
       'history': [for (final h in history) h.toJson()],

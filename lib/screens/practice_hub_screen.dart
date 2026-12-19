@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../data/curriculum.dart';
 import '../data/sprint.dart';
 import '../l10n/l10n.dart';
 import '../state/app_state.dart';
@@ -88,16 +89,14 @@ class SprintSection extends StatelessWidget {
     final l = context.l10n;
     final config = state.lastSprint;
     final record = state.sprintRecord(config);
+    final techniques = config.kind == SprintKind.techniques;
 
-    void update({Set<SprintOp>? ops, SprintLevel? level, int? seconds}) {
+    void update(SprintConfig next) {
       state.tap();
-      state.setLastSprint(SprintConfig(
-        ops: ops ?? config.ops,
-        level: level ?? config.level,
-        seconds: seconds ?? config.seconds,
-      ));
+      state.setLastSprint(next);
     }
 
+    final noPractice = state.practicedTechniques.isEmpty;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -116,33 +115,52 @@ class SprintSection extends StatelessWidget {
         Text(l.sprintInfo, style: Txt.muted(context, 14.5)),
         const SizedBox(height: 22),
         _Setting(
-          label: l.operations,
-          child: _OpsToggle(
-            selected: config.ops,
-            onToggle: (op) {
-              final ops = {...config.ops};
-              if (!ops.remove(op)) ops.add(op);
-              if (ops.isNotEmpty) update(ops: ops);
-            },
+          label: l.sprintType,
+          child: Segmented<SprintKind>(
+            values: SprintKind.values,
+            selected: config.kind,
+            labelOf: (k) => k == SprintKind.basic ? l.kindBasic : l.techniques,
+            onChanged: (k) => update(config.copyWith(kind: k)),
           ),
         ),
-        _Setting(
-          label: l.level,
-          note: config.level.description,
-          child: Segmented<SprintLevel>(
-            values: SprintLevel.values,
-            selected: config.level,
-            labelOf: (v) => v.label,
-            onChanged: (v) => update(level: v),
+        if (!techniques) ...[
+          _Setting(
+            label: l.operations,
+            child: _OpsToggle(
+              selected: config.ops,
+              onToggle: (op) {
+                final ops = {...config.ops};
+                if (!ops.remove(op)) ops.add(op);
+                if (ops.isNotEmpty) update(config.copyWith(ops: ops));
+              },
+            ),
           ),
-        ),
+          _Setting(
+            label: l.level,
+            note: config.level.description,
+            child: Segmented<SprintLevel>(
+              values: SprintLevel.values,
+              selected: config.level,
+              labelOf: (v) => v.label,
+              onChanged: (v) => update(config.copyWith(level: v)),
+            ),
+          ),
+        ] else
+          _Setting(
+            label: l.whichTechniques,
+            note: config.source == kPracticedSource && noPractice ? l.sourcePracticedEmpty : l.sourceNote,
+            child: _SourcePicker(
+              source: config.source,
+              onChanged: (source) => update(config.copyWith(source: source)),
+            ),
+          ),
         _Setting(
           label: l.time,
           child: Segmented<int>(
-            values: const [60, 120],
+            values: const [60, 120, 180],
             selected: config.seconds,
             labelOf: (s) => l.minutes(s ~/ 60),
-            onChanged: (s) => update(seconds: s),
+            onChanged: (s) => update(config.copyWith(seconds: s)),
           ),
         ),
         const SizedBox(height: 6),
@@ -185,7 +203,8 @@ class _Setting extends StatelessWidget {
   }
 }
 
-/// Multi-select version of the segmented control: one cell per operation.
+/// Multi-select toggle: one key per operation. Selected keys are tinted and
+/// outlined in the accent colour, so the choice reads at a glance in both themes.
 class _OpsToggle extends StatelessWidget {
   const _OpsToggle({required this.selected, required this.onToggle});
 
@@ -195,52 +214,138 @@ class _OpsToggle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
-    return Container(
-      padding: const EdgeInsets.all(4),
-      decoration: BoxDecoration(color: p.surfaceAlt, borderRadius: BorderRadius.circular(14)),
-      child: Row(
-        children: [
-          for (final op in SprintOp.values)
-            Expanded(
-              child: Semantics(
-                toggled: selected.contains(op),
-                label: op.label,
-                child: Pressable(
-                  scale: 0.94,
-                  onTap: () => onToggle(op),
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 180),
-                    height: 38,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: selected.contains(op) ? p.surface : Colors.transparent,
-                      borderRadius: BorderRadius.circular(10),
-                      boxShadow: selected.contains(op)
-                          ? [
-                              BoxShadow(
-                                color: Colors.black.withValues(alpha: 0.06),
-                                blurRadius: 6,
-                                offset: const Offset(0, 1),
-                              ),
-                            ]
-                          : null,
+    return Row(
+      children: [
+        for (final (i, op) in SprintOp.values.indexed) ...[
+          if (i > 0) const SizedBox(width: 8),
+          Expanded(
+            child: Semantics(
+              toggled: selected.contains(op),
+              label: op.label,
+              child: Pressable(
+                scale: 0.94,
+                onTap: () => onToggle(op),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 180),
+                  height: 44,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: selected.contains(op) ? p.accentSoft : Colors.transparent,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                      color: selected.contains(op) ? p.accent.withValues(alpha: 0.6) : p.border,
+                      width: selected.contains(op) ? 1.5 : 1.2,
                     ),
-                    child: Text(
-                      op.symbol,
-                      style: Txt.number(
-                        context,
-                        20,
-                        weight: FontWeight.w600,
-                        color: selected.contains(op) ? p.accent : p.textFaint,
-                        letterSpacing: 0,
-                      ),
+                  ),
+                  child: Text(
+                    op.symbol,
+                    style: Txt.number(
+                      context,
+                      20,
+                      weight: selected.contains(op) ? FontWeight.w600 : FontWeight.w400,
+                      color: selected.contains(op) ? p.accent : p.textFaint,
+                      letterSpacing: 0,
                     ),
                   ),
                 ),
               ),
             ),
+          ),
         ],
+      ],
+    );
+  }
+}
+
+/// The techniques of a timed drill: the current choice on one row, and the
+/// options in a bottom sheet.
+class _SourcePicker extends StatelessWidget {
+  const _SourcePicker({required this.source, required this.onChanged});
+
+  final String source;
+  final ValueChanged<String> onChanged;
+
+  String _label(BuildContext context, String id) {
+    final l = context.l10n;
+    final m = maybeModule(id);
+    return m == null ? l.sourcePracticed : l.moduleLabel(m.number, m.title);
+  }
+
+  Future<void> _open(BuildContext context) async {
+    final p = context.palette;
+    final l = context.l10n;
+    final chosen = await showModalBottomSheet<String>(
+      context: context,
+      backgroundColor: p.bg,
+      showDragHandle: true,
+      builder: (c) => SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
+          children: [
+            Text(l.whichTechniques, style: Txt.section(c)),
+            const SizedBox(height: 6),
+            for (final id in [kPracticedSource, for (final m in modules) m.id])
+              ListRow(
+                leading: _Mark(id: id),
+                title: _label(c, id),
+                trailing: id == source ? Icon(Icons.check_rounded, color: p.accent) : null,
+                onTap: () => Navigator.pop(c, id),
+              ),
+          ],
+        ),
       ),
+    );
+    if (chosen != null) onChanged(chosen);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    return Pressable(
+      scale: 0.98,
+      onTap: () => _open(context),
+      semanticLabel: _label(context, source),
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(12, 10, 14, 10),
+        decoration: BoxDecoration(color: p.surfaceAlt, borderRadius: BorderRadius.circular(14)),
+        child: Row(
+          children: [
+            _Mark(id: source),
+            const SizedBox(width: 12),
+            Expanded(child: Text(_label(context, source), style: Txt.title(context, 15))),
+            Icon(Icons.unfold_more_rounded, color: p.textMuted, size: 20),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The module number in its colour, or a check mark for practised techniques.
+class _Mark extends StatelessWidget {
+  const _Mark({required this.id});
+
+  final String id;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final m = maybeModule(id);
+    return Container(
+      width: 30,
+      height: 30,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: m == null ? p.surface : p.hueBg(m.hue),
+        borderRadius: BorderRadius.circular(9),
+      ),
+      child: m == null
+          ? Icon(Icons.done_all_rounded, size: 17, color: p.success)
+          : Text(
+              '${m.number}',
+              style: Txt.number(context, 14, weight: FontWeight.w600, color: p.hue(m.hue), letterSpacing: 0),
+            ),
     );
   }
 }

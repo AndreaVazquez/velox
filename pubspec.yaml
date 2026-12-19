@@ -1,7 +1,7 @@
 name: velox
 description: "Cálculo mental rápido: lecciones y práctica"
 publish_to: 'none'
-version: 1.4.1+6
+version: 1.5.0+7
 
 environment:
   sdk: ^3.10.4

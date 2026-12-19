@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:velox/data/curriculum.dart';
 import 'package:velox/data/models.dart';
+import 'package:velox/data/sprint.dart';
 import 'package:velox/l10n/lang.dart';
 import 'package:velox/state/app_state.dart';
 import 'package:velox/state/reminders.dart';
@@ -188,5 +189,71 @@ void main() {
     reloaded.setLanguage(null);
     final again = AppState(await SharedPreferences.getInstance(), clock: () => now);
     expect(again.language, isNull);
+  });
+
+  group('placement test', () {
+    test('known techniques skip their lesson, start at level 2 and enter review', () {
+      final first = allTechniques[0], second = allTechniques[1], third = allTechniques[2];
+      state.recordPlacement({first.id: 2100, second.id: 3400});
+      expect(state.placementDone, isTrue);
+      expect(state.nextLesson?.id, third.id);
+      expect(state.progressOf(first.id).placed, isTrue);
+      expect(state.progressOf(first.id).suggestedLevel, 2);
+      expect(state.progressOf(first.id).workingLevel, 2);
+      expect(state.starsFor(first.id), 0, reason: 'stars are still earned by practising');
+      expect(state.todayCorrect, 2);
+      expect(state.currentStreak, 1);
+      expect(state.dueTechniques, isEmpty);
+      now = DateTime(2026, 3, 29, 9);
+      expect(state.dueTechniques.map((t) => t.id), containsAll([first.id, second.id]));
+    });
+
+    test('a test with nothing known still counts as done and changes nothing else', () {
+      state.recordPlacement({});
+      expect(state.placementDone, isTrue);
+      expect(state.nextLesson?.id, allTechniques.first.id);
+      expect(state.hasPracticed, isFalse);
+      expect(state.currentStreak, 0);
+    });
+
+    test('survives a restart and is cleared with the progress', () async {
+      state.recordPlacement({allTechniques.first.id: 2000});
+      final reloaded = AppState(await SharedPreferences.getInstance(), clock: () => now);
+      expect(reloaded.placementDone, isTrue);
+      expect(reloaded.progressOf(allTechniques.first.id).placed, isTrue);
+      await reloaded.resetProgress();
+      expect(reloaded.placementDone, isFalse);
+      expect(reloaded.progressOf(allTechniques.first.id).placed, isFalse);
+    });
+  });
+
+  group('timed drill', () {
+    test('technique drills use the chosen module, or what has been practised', () {
+      const byModule = SprintConfig(kind: SprintKind.techniques, source: 'cuadrados');
+      expect(state.sprintTechniques(byModule).map((e) => e.$1.moduleId).toSet(), {'cuadrados'});
+
+      const practiced = SprintConfig(kind: SprintKind.techniques);
+      expect(state.sprintTechniques(practiced).map((e) => e.$1.moduleId).toSet(), {'sumas'},
+          reason: 'nothing practised yet: module 1');
+
+      final t = techniqueById('por_once');
+      state.recordSession(lessonResult(t, 1, clean: 10));
+      state.recordSession(lessonResult(t, 2, clean: 10));
+      expect(state.sprintTechniques(practiced), [(t, 2)]);
+    });
+
+    test('configurations keep separate records and round-trip through their key', () {
+      for (final c in const [
+        SprintConfig(),
+        SprintConfig(ops: {SprintOp.sq, SprintOp.pct}, level: SprintLevel.intenso, seconds: 180),
+        SprintConfig(kind: SprintKind.techniques, source: 'proporciones', seconds: 120),
+        SprintConfig(kind: SprintKind.techniques),
+      ]) {
+        expect(SprintConfig.fromKey(c.key)?.key, c.key);
+      }
+      expect(SprintConfig.fromKey('techniques|nope|60'), isNull);
+      expect(SprintConfig.fromKey('add+div+mul+sub|estandar|60')?.ops, hasLength(4),
+          reason: 'records saved by earlier versions still load');
+    });
   });
 }

@@ -821,7 +821,7 @@ abstract class AppLocalizations {
   /// No description provided for @sprintInfo.
   ///
   /// In es, this message translates to:
-  /// **'Cuentas básicas contra el reloj, sin pistas.'**
+  /// **'Cuentas o técnicas contra el reloj, sin pistas.'**
   String get sprintInfo;
 
   /// No description provided for @operations.
@@ -1285,6 +1285,174 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Repasar a intervalos ayuda a no olvidar las técnicas.'**
   String get reminderBody3;
+
+  /// No description provided for @placementTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Prueba de nivel'**
+  String get placementTitle;
+
+  /// No description provided for @placementRowSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Unos minutos para saltarte lo que ya sabes'**
+  String get placementRowSubtitle;
+
+  /// No description provided for @placementLink.
+  ///
+  /// In es, this message translates to:
+  /// **'Hacer la prueba de nivel'**
+  String get placementLink;
+
+  /// No description provided for @placementIntro.
+  ///
+  /// In es, this message translates to:
+  /// **'Una pregunta por técnica, sin pistas. Si la resuelves bien y con soltura, la técnica se da por sabida: no tendrás que hacer su lección y pasará a tus repasos.'**
+  String get placementIntro;
+
+  /// No description provided for @placementIntroSkip.
+  ///
+  /// In es, this message translates to:
+  /// **'Si no conoces una técnica, pulsa «No lo sé» y sigue. Tras dos fallos seguidos en un módulo, la prueba pasa al siguiente.'**
+  String get placementIntroSkip;
+
+  /// No description provided for @placementMaxQuestions.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Como mucho, 1 pregunta.} other{Como mucho, {count} preguntas.}}'**
+  String placementMaxQuestions(int count);
+
+  /// No description provided for @placementNoneLeft.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya has superado o convalidado todas las técnicas, así que no queda nada que comprobar.'**
+  String get placementNoneLeft;
+
+  /// No description provided for @dontKnow.
+  ///
+  /// In es, this message translates to:
+  /// **'No lo sé'**
+  String get dontKnow;
+
+  /// No description provided for @leavePlacementTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Salir de la prueba?'**
+  String get leavePlacementTitle;
+
+  /// No description provided for @leavePlacementBody.
+  ///
+  /// In es, this message translates to:
+  /// **'No se guardará ningún resultado.'**
+  String get leavePlacementBody;
+
+  /// No description provided for @placementResultTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu punto de partida'**
+  String get placementResultTitle;
+
+  /// No description provided for @placementKnownLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{técnica que ya dominas} other{técnicas que ya dominas}}'**
+  String placementKnownLabel(int count);
+
+  /// No description provided for @placementStartAt.
+  ///
+  /// In es, this message translates to:
+  /// **'Empezarás por «{title}». Las técnicas que dominas pasan a los repasos y sus lecciones siguen disponibles.'**
+  String placementStartAt(String title);
+
+  /// No description provided for @placementStartFromScratch.
+  ///
+  /// In es, this message translates to:
+  /// **'Empezarás por el principio, con «{title}».'**
+  String placementStartFromScratch(String title);
+
+  /// No description provided for @placementAllKnown.
+  ///
+  /// In es, this message translates to:
+  /// **'Dominas todas las técnicas por las que se ha preguntado. Los repasos se encargarán de mantenerlas.'**
+  String get placementAllKnown;
+
+  /// No description provided for @statusKnown.
+  ///
+  /// In es, this message translates to:
+  /// **'La dominas'**
+  String get statusKnown;
+
+  /// No description provided for @statusSlow.
+  ///
+  /// In es, this message translates to:
+  /// **'Bien, pero despacio'**
+  String get statusSlow;
+
+  /// No description provided for @statusMissed.
+  ///
+  /// In es, this message translates to:
+  /// **'Por aprender'**
+  String get statusMissed;
+
+  /// No description provided for @statusNotAsked.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin preguntar'**
+  String get statusNotAsked;
+
+  /// No description provided for @placedBadge.
+  ///
+  /// In es, this message translates to:
+  /// **'Convalidada en la prueba de nivel'**
+  String get placedBadge;
+
+  /// No description provided for @sprintType.
+  ///
+  /// In es, this message translates to:
+  /// **'Tipo'**
+  String get sprintType;
+
+  /// No description provided for @kindBasic.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuentas'**
+  String get kindBasic;
+
+  /// No description provided for @whichTechniques.
+  ///
+  /// In es, this message translates to:
+  /// **'Qué técnicas'**
+  String get whichTechniques;
+
+  /// No description provided for @sourcePracticed.
+  ///
+  /// In es, this message translates to:
+  /// **'Las que he practicado'**
+  String get sourcePracticed;
+
+  /// No description provided for @sourceNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Cada técnica sale en el nivel que ya dominas.'**
+  String get sourceNote;
+
+  /// No description provided for @sourcePracticedEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no has practicado ninguna técnica, así que saldrán las del módulo 1.'**
+  String get sourcePracticedEmpty;
+
+  /// No description provided for @sprintSkippedRow.
+  ///
+  /// In es, this message translates to:
+  /// **'La pasaste'**
+  String get sprintSkippedRow;
+
+  /// No description provided for @sprintSlowRow.
+  ///
+  /// In es, this message translates to:
+  /// **'{time}, de las más lentas'**
+  String sprintSlowRow(String time);
 }
 
 class _AppLocalizationsDelegate

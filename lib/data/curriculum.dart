@@ -95,4 +95,6 @@ Technique? maybeTechnique(String id) => _byId[id];
 
 Module moduleById(String id) => _moduleById[id]!;
 
+Module? maybeModule(String id) => _moduleById[id];
+
 Module moduleOf(Technique t) => _moduleById[t.moduleId]!;

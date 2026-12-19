@@ -171,6 +171,29 @@ void main() {
     });
   }
 
+  for (final lang in Lang.values) {
+    test('sprint problems are correct for every configuration (${lang.name})', () {
+      currentLang = lang;
+      addTearDown(() => currentLang = Lang.es);
+      final rng = Random(42);
+      final seen = <SprintOp, int>{};
+      for (final level in SprintLevel.values) {
+        for (final op in SprintOp.values) {
+          final config = SprintConfig(ops: {op}, level: level);
+          for (var i = 0; i < 400; i++) {
+            final p = sprintProblem(rng, config);
+            final direct = evaluate(p);
+            expect(direct, isNotNull, reason: 'Unparsed ${p.question}');
+            expect(sameValue(direct!, p.answer), isTrue, reason: p.question);
+            expect(p.answer, isA<int>(), reason: p.question);
+            seen[op] = (seen[op] ?? 0) + 1;
+          }
+        }
+      }
+      expect(seen.keys.toSet(), SprintOp.values.toSet());
+    });
+  }
+
   test('sprint problems are correct for every configuration', () {
     final rng = Random(42);
     for (final level in SprintLevel.values) {

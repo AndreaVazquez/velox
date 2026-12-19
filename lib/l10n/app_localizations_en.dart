@@ -512,7 +512,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sprintTitle => 'Timed drill';
 
   @override
-  String get sprintInfo => 'Basic arithmetic against the clock, with no hints.';
+  String get sprintInfo =>
+      'Arithmetic or techniques against the clock, with no hints.';
 
   @override
   String get operations => 'Operations';
@@ -793,4 +794,117 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reminderBody3 => 'Spaced reviews help the techniques stick.';
+
+  @override
+  String get placementTitle => 'Placement test';
+
+  @override
+  String get placementRowSubtitle =>
+      'A few minutes to skip what you already know';
+
+  @override
+  String get placementLink => 'Take the placement test';
+
+  @override
+  String get placementIntro =>
+      'One question per technique, with no hints. If you answer correctly and without hesitating, the technique counts as known: you can skip its lesson and it goes into your reviews.';
+
+  @override
+  String get placementIntroSkip =>
+      'If you don\'t know a technique, tap “I don\'t know” and move on. After two misses in a row within a module, the test moves on to the next one.';
+
+  @override
+  String placementMaxQuestions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'At most $count questions.',
+      one: 'At most 1 question.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get placementNoneLeft =>
+      'You have already passed or placed out of every technique, so there is nothing left to test.';
+
+  @override
+  String get dontKnow => 'I don\'t know';
+
+  @override
+  String get leavePlacementTitle => 'Leave the test?';
+
+  @override
+  String get leavePlacementBody => 'No results will be saved.';
+
+  @override
+  String get placementResultTitle => 'Your starting point';
+
+  @override
+  String placementKnownLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'techniques you already know',
+      one: 'technique you already know',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String placementStartAt(String title) {
+    return 'You\'ll start with “$title”. The techniques you know go into your reviews, and their lessons are still there.';
+  }
+
+  @override
+  String placementStartFromScratch(String title) {
+    return 'You\'ll start from the beginning, with “$title”.';
+  }
+
+  @override
+  String get placementAllKnown =>
+      'You know every technique you were asked about. Reviews will keep them fresh.';
+
+  @override
+  String get statusKnown => 'Known';
+
+  @override
+  String get statusSlow => 'Right, but slow';
+
+  @override
+  String get statusMissed => 'To learn';
+
+  @override
+  String get statusNotAsked => 'Not asked';
+
+  @override
+  String get placedBadge => 'Placed out in the placement test';
+
+  @override
+  String get sprintType => 'Type';
+
+  @override
+  String get kindBasic => 'Arithmetic';
+
+  @override
+  String get whichTechniques => 'Which techniques';
+
+  @override
+  String get sourcePracticed => 'The ones I\'ve practiced';
+
+  @override
+  String get sourceNote =>
+      'Each technique comes up at the level you already handle.';
+
+  @override
+  String get sourcePracticedEmpty =>
+      'You haven\'t practiced any technique yet, so the drill uses module 1.';
+
+  @override
+  String get sprintSkippedRow => 'Skipped';
+
+  @override
+  String sprintSlowRow(String time) {
+    return '$time, one of the slowest';
+  }
 }

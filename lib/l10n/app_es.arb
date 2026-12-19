@@ -431,7 +431,7 @@
   "reviewLocked": "Aparecerá al completar tu primera lección",
   "freePracticeSubtitle": "Elige técnicas y nivel",
   "sprintTitle": "Contrarreloj",
-  "sprintInfo": "Cuentas básicas contra el reloj, sin pistas.",
+  "sprintInfo": "Cuentas o técnicas contra el reloj, sin pistas.",
   "operations": "Operaciones",
   "level": "Nivel",
   "time": "Tiempo",
@@ -601,5 +601,68 @@
   "reminderTitle2": "¿Una ronda contrarreloj?",
   "reminderBody2": "Un minuto de cuentas para mantener la agilidad.",
   "reminderTitle3": "Tus repasos te esperan",
-  "reminderBody3": "Repasar a intervalos ayuda a no olvidar las técnicas."
+  "reminderBody3": "Repasar a intervalos ayuda a no olvidar las técnicas.",
+  "placementTitle": "Prueba de nivel",
+  "placementRowSubtitle": "Unos minutos para saltarte lo que ya sabes",
+  "placementLink": "Hacer la prueba de nivel",
+  "placementIntro": "Una pregunta por técnica, sin pistas. Si la resuelves bien y con soltura, la técnica se da por sabida: no tendrás que hacer su lección y pasará a tus repasos.",
+  "placementIntroSkip": "Si no conoces una técnica, pulsa «No lo sé» y sigue. Tras dos fallos seguidos en un módulo, la prueba pasa al siguiente.",
+  "placementMaxQuestions": "{count, plural, =1{Como mucho, 1 pregunta.} other{Como mucho, {count} preguntas.}}",
+  "@placementMaxQuestions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "placementNoneLeft": "Ya has superado o convalidado todas las técnicas, así que no queda nada que comprobar.",
+  "dontKnow": "No lo sé",
+  "leavePlacementTitle": "¿Salir de la prueba?",
+  "leavePlacementBody": "No se guardará ningún resultado.",
+  "placementResultTitle": "Tu punto de partida",
+  "placementKnownLabel": "{count, plural, =1{técnica que ya dominas} other{técnicas que ya dominas}}",
+  "@placementKnownLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "placementStartAt": "Empezarás por «{title}». Las técnicas que dominas pasan a los repasos y sus lecciones siguen disponibles.",
+  "@placementStartAt": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "placementStartFromScratch": "Empezarás por el principio, con «{title}».",
+  "@placementStartFromScratch": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "placementAllKnown": "Dominas todas las técnicas por las que se ha preguntado. Los repasos se encargarán de mantenerlas.",
+  "statusKnown": "La dominas",
+  "statusSlow": "Bien, pero despacio",
+  "statusMissed": "Por aprender",
+  "statusNotAsked": "Sin preguntar",
+  "placedBadge": "Convalidada en la prueba de nivel",
+  "sprintType": "Tipo",
+  "kindBasic": "Cuentas",
+  "whichTechniques": "Qué técnicas",
+  "sourcePracticed": "Las que he practicado",
+  "sourceNote": "Cada técnica sale en el nivel que ya dominas.",
+  "sourcePracticedEmpty": "Aún no has practicado ninguna técnica, así que saldrán las del módulo 1.",
+  "sprintSkippedRow": "La pasaste",
+  "sprintSlowRow": "{time}, de las más lentas",
+  "@sprintSlowRow": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  }
 }

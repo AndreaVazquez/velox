@@ -12,6 +12,7 @@ import 'package:velox/data/techniques/atajos.dart';
 import 'package:velox/l10n/lang.dart';
 import 'package:velox/screens/learn_screen.dart';
 import 'package:velox/screens/lesson_screen.dart';
+import 'package:velox/screens/placement_screen.dart';
 import 'package:velox/screens/practice_screen.dart';
 import 'package:velox/screens/results_screen.dart';
 import 'package:velox/screens/settings_screen.dart';
@@ -207,6 +208,8 @@ void main() {
     nav(tester).pop();
     await frames(tester);
 
+    // A mix of selected and unselected operations shows the toggle states.
+    state.setLastSprint(const SprintConfig(ops: {SprintOp.add, SprintOp.mul, SprintOp.sq}));
     await tester.tap(find.text('Práctica'));
     await frames(tester);
     await capture(tester, '14_practice_hub');
@@ -236,6 +239,74 @@ void main() {
     await frames(tester);
     await capture(tester, '20_settings');
     nav(tester).pop();
+    await frames(tester);
+
+    // Placement test: intro, a question and the result.
+    nav(tester).push(fadeRoute<void>(const PlacementScreen()));
+    await frames(tester, 900);
+    await capture(tester, '50_placement_intro');
+    await tester.tap(find.text('Empezar'));
+    await frames(tester, 600);
+    PlacementScreenState placement() => tester.state<PlacementScreenState>(find.byType(PlacementScreen));
+    final firstAnswer = placement().currentProblem!.answerText.replaceAll(RegExp('[^0-9,]'), '');
+    await key(firstAnswer[0]);
+    await frames(tester, 300);
+    await capture(tester, '51_placement_question');
+    for (final ch in firstAnswer.substring(1).split('')) {
+      await key(ch);
+    }
+    await frames(tester, 900);
+    for (var i = 0; i < 2; i++) {
+      final answer = placement().currentProblem!.answerText.replaceAll(RegExp('[^0-9,]'), '');
+      for (final ch in answer.split('')) {
+        await key(ch);
+      }
+      await frames(tester, 900);
+    }
+    while (find.text('No lo sé').evaluate().isNotEmpty) {
+      await tester.tap(find.text('No lo sé'));
+      await frames(tester, 300);
+    }
+    await frames(tester, 600);
+    await capture(tester, '52_placement_result');
+    nav(tester).pop();
+    await frames(tester);
+
+    // Timed drill with techniques: settings, running and the review list.
+    state.setLastSprint(const SprintConfig(kind: SprintKind.techniques, source: 'atajos'));
+    await tester.tap(find.text('Práctica'));
+    await frames(tester);
+    await tester.ensureVisible(find.text('Qué técnicas'));
+    await frames(tester, 600);
+    await capture(tester, '53_hub_techniques');
+    await tester.tap(find.text('Módulo 2 · Multiplicar con atajos'));
+    await frames(tester, 700);
+    await capture(tester, '53b_source_sheet');
+    await tester.tap(find.text('Módulo 2 · Multiplicar con atajos').last);
+    await frames(tester, 700);
+    nav(tester).push(fadeRoute<void>(SprintScreen(config: state.lastSprint)));
+    await frames(tester, 4200);
+    SprintScreenState sprint() => tester.state<SprintScreenState>(find.byType(SprintScreen));
+    for (var i = 0; i < 3; i++) {
+      for (final ch in sprint().currentProblem.answerText.replaceAll(RegExp('[^0-9,]'), '').split('')) {
+        await key(ch);
+      }
+      await frames(tester, 300);
+    }
+    await tester.tap(find.text('Pasar'));
+    await frames(tester, 300);
+    await key(sprint().currentProblem.answerText.replaceAll(RegExp('[^0-9,]'), '')[0]);
+    await frames(tester, 300);
+    await capture(tester, '54_sprint_techniques');
+    await frames(tester, 62000);
+    await tester.ensureVisible(find.text('Para revisar'));
+    await frames(tester, 600);
+    await capture(tester, '55_sprint_review');
+    await tester.tap(find.text('Terminar'));
+    await frames(tester);
+    state.setLastSprint(const SprintConfig(ops: {SprintOp.add, SprintOp.mul, SprintOp.sq}));
+    // The dark-mode captures below start on the Progress tab.
+    await tester.tap(find.text('Progreso'));
     await frames(tester);
 
     // Dark mode.

@@ -10,6 +10,7 @@ import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 import '../widgets/math_text.dart';
 import 'learn_screen.dart';
+import 'placement_screen.dart';
 import 'practice_screen.dart';
 import 'sprint_screen.dart';
 
@@ -54,6 +55,17 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(height: 34),
             SectionTitle(l.homeForToday),
             const SizedBox(height: 2),
+            // Offered while the user is new; afterwards it lives under Lessons.
+            if (!state.placementDone && state.totalStars < 3) ...[
+              ListRow(
+                leading: IconDot(icon: Icons.flag_rounded, color: p.hue(4)),
+                title: l.placementTitle,
+                subtitle: l.placementRowSubtitle,
+                trailing: Icon(Icons.chevron_right_rounded, color: p.textFaint),
+                onTap: () => Navigator.of(context).push(fadeRoute<void>(const PlacementScreen())),
+              ),
+              const Hairline(indent: 54),
+            ],
             if (due.isNotEmpty) ...[
               ListRow(
                 leading: IconDot(icon: Icons.autorenew_rounded, color: p.success),

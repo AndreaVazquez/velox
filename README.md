@@ -12,7 +12,7 @@ recordatorio diario opcional. Está en español y en inglés.
 ```bash
 flutter pub get
 flutter run                 # elige iOS, Android, macOS o Chrome
-flutter test                # 246 tests: generadores en los dos idiomas, estado, flujos y pantallas
+flutter test                # 255 tests: generadores en los dos idiomas, estado, flujos y pantallas
 ```
 
 Para obtener capturas de todas las pantallas (claro, oscuro, móvil pequeño e
@@ -49,9 +49,18 @@ con ocho aciertos sin pistas, y cada nivel superado vale una estrella.
 vuelve a los 1, 2, 4, 7, 15 y 30 días si se resuelve bien; si cuesta, regresa al
 principio. Los repasos mezclan técnicas para obligar a reconocer cuál conviene.
 
-**Contrarreloj.** Uno o dos minutos de operaciones básicas con suma, resta,
-multiplicación y división configurables en tres dificultades, con récord por
-configuración.
+**Prueba de nivel.** Una pregunta de nivel 2 por cada técnica aún no superada,
+sin pistas. Si la respuesta es correcta y llega en menos de vez y media el ritmo
+fluido de la técnica, esta se da por sabida: deja de proponerse como siguiente
+lección, empieza en el nivel 2 y entra en los repasos. Hay un botón «No lo sé»,
+y tras dos fallos seguidos en un módulo la prueba pasa al siguiente. Se ofrece
+en «Hoy» a quien empieza y siempre está disponible en «Lecciones».
+
+**Contrarreloj.** Uno, dos o tres minutos de dos tipos. «Cuentas»: suma, resta,
+multiplicación, división, cuadrados y porcentajes en tres dificultades.
+«Técnicas»: ejercicios de las técnicas practicadas o de un módulo concreto, cada
+una en el nivel que ya se domina. Hay récord por configuración y, al terminar,
+una lista con los ejercicios pasados y los más lentos, resueltos y con sus pasos.
 
 **Recordatorio diario.** Opcional y a la hora que se elija. Se programa para las
 dos semanas siguientes y se salta el día en que ya se ha practicado; cada sesión
@@ -130,7 +139,8 @@ lib/
     reminders.dart            planificación y notificaciones locales
     session*.dart             sesiones de práctica y su construcción intercalada
   screens/                    hoy, lecciones, lección, práctica, resultados,
-                              sprint, entrenamiento a medida, progreso, ajustes
+                              contrarreloj, práctica libre, prueba de nivel,
+                              progreso, ajustes
   widgets/                    teclado, texto matemático, pasos, gráficos, base
 test/                         generadores, estado, flujos completos y capturas
 tool/make_icon.py             genera el logo y el icono de notificación

@@ -559,6 +559,8 @@ class Segmented<T> extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: v == selected ? p.surface : Colors.transparent,
                     borderRadius: BorderRadius.circular(10),
+                    // A hairline keeps the white segment distinct from the warm track.
+                    border: Border.all(color: v == selected ? p.border : Colors.transparent),
                     boxShadow: v == selected
                         ? [
                             BoxShadow(

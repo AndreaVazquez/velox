@@ -511,7 +511,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sprintTitle => 'Contrarreloj';
 
   @override
-  String get sprintInfo => 'Cuentas básicas contra el reloj, sin pistas.';
+  String get sprintInfo => 'Cuentas o técnicas contra el reloj, sin pistas.';
 
   @override
   String get operations => 'Operaciones';
@@ -793,4 +793,116 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get reminderBody3 =>
       'Repasar a intervalos ayuda a no olvidar las técnicas.';
+
+  @override
+  String get placementTitle => 'Prueba de nivel';
+
+  @override
+  String get placementRowSubtitle =>
+      'Unos minutos para saltarte lo que ya sabes';
+
+  @override
+  String get placementLink => 'Hacer la prueba de nivel';
+
+  @override
+  String get placementIntro =>
+      'Una pregunta por técnica, sin pistas. Si la resuelves bien y con soltura, la técnica se da por sabida: no tendrás que hacer su lección y pasará a tus repasos.';
+
+  @override
+  String get placementIntroSkip =>
+      'Si no conoces una técnica, pulsa «No lo sé» y sigue. Tras dos fallos seguidos en un módulo, la prueba pasa al siguiente.';
+
+  @override
+  String placementMaxQuestions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Como mucho, $count preguntas.',
+      one: 'Como mucho, 1 pregunta.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get placementNoneLeft =>
+      'Ya has superado o convalidado todas las técnicas, así que no queda nada que comprobar.';
+
+  @override
+  String get dontKnow => 'No lo sé';
+
+  @override
+  String get leavePlacementTitle => '¿Salir de la prueba?';
+
+  @override
+  String get leavePlacementBody => 'No se guardará ningún resultado.';
+
+  @override
+  String get placementResultTitle => 'Tu punto de partida';
+
+  @override
+  String placementKnownLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'técnicas que ya dominas',
+      one: 'técnica que ya dominas',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String placementStartAt(String title) {
+    return 'Empezarás por «$title». Las técnicas que dominas pasan a los repasos y sus lecciones siguen disponibles.';
+  }
+
+  @override
+  String placementStartFromScratch(String title) {
+    return 'Empezarás por el principio, con «$title».';
+  }
+
+  @override
+  String get placementAllKnown =>
+      'Dominas todas las técnicas por las que se ha preguntado. Los repasos se encargarán de mantenerlas.';
+
+  @override
+  String get statusKnown => 'La dominas';
+
+  @override
+  String get statusSlow => 'Bien, pero despacio';
+
+  @override
+  String get statusMissed => 'Por aprender';
+
+  @override
+  String get statusNotAsked => 'Sin preguntar';
+
+  @override
+  String get placedBadge => 'Convalidada en la prueba de nivel';
+
+  @override
+  String get sprintType => 'Tipo';
+
+  @override
+  String get kindBasic => 'Cuentas';
+
+  @override
+  String get whichTechniques => 'Qué técnicas';
+
+  @override
+  String get sourcePracticed => 'Las que he practicado';
+
+  @override
+  String get sourceNote => 'Cada técnica sale en el nivel que ya dominas.';
+
+  @override
+  String get sourcePracticedEmpty =>
+      'Aún no has practicado ninguna técnica, así que saldrán las del módulo 1.';
+
+  @override
+  String get sprintSkippedRow => 'La pasaste';
+
+  @override
+  String sprintSlowRow(String time) {
+    return '$time, de las más lentas';
+  }
 }
