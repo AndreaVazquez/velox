@@ -1,0 +1,605 @@
+{
+  "@@locale": "es",
+  "appTitle": "QuickCalc",
+  "navToday": "Hoy",
+  "navLessons": "Lecciones",
+  "navPractice": "Práctica",
+  "navProgress": "Progreso",
+  "greetingMorning": "Buenos días",
+  "greetingAfternoon": "Buenas tardes",
+  "greetingEvening": "Buenas noches",
+  "homeForToday": "Para hoy",
+  "homeReviewDue": "Repaso pendiente",
+  "homeReviewDueOne": "{title} toca hoy",
+  "@homeReviewDueOne": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "dueTodayCount": "{count, plural, =1{1 técnica toca hoy} other{{count} técnicas tocan hoy}}",
+  "@dueTodayCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sprintRowTitle": "{minutes, plural, =1{Contrarreloj de 1 minuto} other{Contrarreloj de {minutes} minutos}}",
+  "@sprintRowTitle": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "bestScore": "Récord {score}",
+  "@bestScore": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "noBestScore": "Sin récord",
+  "todayCorrect": "aciertos hoy",
+  "goalReached": "Objetivo cumplido",
+  "streakDays": "{count, plural, =1{día seguido} other{días seguidos}}",
+  "@streakDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nextLesson": "Siguiente lección",
+  "moduleLabel": "Módulo {number} · {title}",
+  "@moduleLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "continueLesson": "Seguir con la lección",
+  "startLesson": "Empezar la lección",
+  "trickOfTheDay": "Truco del día",
+  "trickOfTheDayLabel": "Truco del día: {title}",
+  "@trickOfTheDayLabel": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "lessonsSummary": "{techniques} técnicas · {modules} módulos",
+  "@lessonsSummary": {
+    "placeholders": {
+      "techniques": {
+        "type": "int"
+      },
+      "modules": {
+        "type": "int"
+      }
+    }
+  },
+  "close": "Cerrar",
+  "back": "Atrás",
+  "practiceAction": "Practicar",
+  "pageOf": "Página {current} de {total}",
+  "@pageOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "lessonShowFirstStep": "Ver el primer paso",
+  "lessonNextStep": "Siguiente paso",
+  "lessonNextExample": "Siguiente ejemplo",
+  "continueAction": "Continuar",
+  "startLevel": "Empezar nivel {level}",
+  "@startLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "sources": "Fuentes",
+  "theRule": "La regla",
+  "rulePageNext": "Ahora, dos ejemplos paso a paso.",
+  "exampleOf": "Ejemplo {index} de {total}",
+  "@exampleOf": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "allSteps": "Todos los pasos",
+  "boardTry": "Inténtalo de cabeza.",
+  "boardThen": "Después, mira los pasos uno a uno.",
+  "stepOf": "Paso {number} de {total}",
+  "@stepOf": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "noStepsShown": "Sin pasos mostrados",
+  "whyItWorks": "Por qué funciona",
+  "tip": "Consejo",
+  "chooseLevel": "Elige nivel",
+  "chooseLevelInfo": "Diez ejercicios por nivel. Con ocho aciertos sin pistas, ganas una estrella.",
+  "levelN": "Nivel {level}",
+  "@levelN": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "levelLabel": "Nivel {level}, {name}",
+  "@levelLabel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "levelUpNext": "Siguiente",
+  "levelPace": "Ritmo fluido: {seconds} por ejercicio",
+  "@levelPace": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "levelBest": "Mejor: {accuracy} · {time} de media",
+  "@levelBest": {
+    "placeholders": {
+      "accuracy": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "noTechniquesYet": "Todavía no hay técnicas que practicar.",
+  "leaveSessionTitle": "¿Salir de la práctica?",
+  "leaveSessionBody": "Las respuestas de esta sesión no se guardarán.",
+  "keepGoing": "Seguir",
+  "leave": "Salir",
+  "progressLesson": "Nivel {level} · {current} de {total}",
+  "@progressLesson": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "progressReview": "Repaso · {current} de {total}",
+  "@progressReview": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "progressCustom": "Entrenamiento · {current} de {total}",
+  "@progressCustom": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "hint": "Pista",
+  "hintCount": "Pista {shown}/{total}",
+  "@hintCount": {
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "check": "Comprobar",
+  "solution": "Solución",
+  "exercises": "{count, plural, =1{1 ejercicio} other{{count} ejercicios}}",
+  "@exercises": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewComplete": "Repaso completado",
+  "practiceComplete": "Entrenamiento completado",
+  "levelPassed": "Nivel superado",
+  "wellDone": "Muy bien",
+  "almostThere": "Casi lo tienes",
+  "timeToReview": "Toca repasar",
+  "resultsLessonSubtitle": "{title} · Nivel {level}",
+  "@resultsLessonSubtitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "resultsMixSubtitle": "{exercises} de {techniques, plural, =1{1 técnica} other{{techniques} técnicas}}",
+  "@resultsMixSubtitle": {
+    "placeholders": {
+      "exercises": {
+        "type": "String"
+      },
+      "techniques": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewMessageGood": "Lo que has hecho bien volverá dentro de unos días; lo que ha costado, antes.",
+  "reviewMessageWeak": "Las técnicas con más fallos volverán pronto en los repasos.",
+  "notPassedMessage": "Hacen falta ocho aciertos sin pistas. Repasa la lección o inténtalo otra vez.",
+  "paceGood": "Y con buen ritmo: menos de {seconds} por ejercicio.",
+  "@paceGood": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "paceNext": "Siguiente objetivo: bajar de {seconds} por ejercicio.",
+  "@paceNext": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "starEarned": "Ganas una estrella. {pace}",
+  "@starEarned": {
+    "placeholders": {
+      "pace": {
+        "type": "String"
+      }
+    }
+  },
+  "toReview": "Para revisar",
+  "done": "Terminar",
+  "anotherRound": "Otra ronda",
+  "nextLevel": "Siguiente nivel",
+  "repeatLevel": "Repetir nivel {level}",
+  "@repeatLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "tryAgain": "Intentarlo de nuevo",
+  "reviewLesson": "Repasar la lección",
+  "starsOf": "{count} de {total} estrellas",
+  "@starsOf": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "statNoHints": "sin pistas",
+  "statAverageTime": "tiempo medio",
+  "statBestStreak": "mejor racha",
+  "hintedExtra": "{count, plural, =1{Un acierto más con pista} other{{count} aciertos más con pista}}",
+  "@hintedExtra": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seeSolutionOf": "Ver la solución de {question}",
+  "@seeSolutionOf": {
+    "placeholders": {
+      "question": {
+        "type": "String"
+      }
+    }
+  },
+  "noAnswer": "Sin respuesta",
+  "youAnswered": "Respondiste {answer}",
+  "@youAnswered": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "leaveSprintTitle": "¿Abandonar la ronda?",
+  "leaveSprintBody": "Esta ronda no contará para tu récord.",
+  "skip": "Pasar",
+  "sprintEyebrow": "Contrarreloj · {minutes, plural, =1{1 minuto} other{{minutes} minutos}}",
+  "@sprintEyebrow": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "getReady": "Prepárate",
+  "autoCheck": "La respuesta se valida sola al escribirla.",
+  "sprintHeader": "Contrarreloj · {summary}",
+  "@sprintHeader": {
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "correctWord": "{count, plural, =1{acierto} other{aciertos}}",
+  "@correctWord": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "firstBest": "Primer récord",
+  "newBest": "Nuevo récord (antes {previous})",
+  "@newBest": {
+    "placeholders": {
+      "previous": {
+        "type": "int"
+      }
+    }
+  },
+  "bestColon": "Récord: {score}",
+  "@bestColon": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "perMinute": "por minuto",
+  "skippedWord": "{count, plural, =1{pasada} other{pasadas}}",
+  "@skippedWord": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "again": "Otra vez",
+  "none": "Ninguna",
+  "all": "Todas",
+  "freePractice": "Práctica libre",
+  "freePracticeInfo": "Los ejercicios de las técnicas que elijas se mezclan.",
+  "myLevel": "Mi nivel",
+  "chooseAtLeastOne": "Elige al menos una técnica",
+  "startWithTechniques": "Empezar · {count, plural, =1{1 técnica} other{{count} técnicas}}",
+  "@startWithTechniques": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "review": "Repaso",
+  "reviewUpToDate": "Al día. Puedes adelantar uno",
+  "reviewLocked": "Aparecerá al completar tu primera lección",
+  "freePracticeSubtitle": "Elige técnicas y nivel",
+  "sprintTitle": "Contrarreloj",
+  "sprintInfo": "Cuentas básicas contra el reloj, sin pistas.",
+  "operations": "Operaciones",
+  "level": "Nivel",
+  "time": "Tiempo",
+  "minutes": "{count, plural, =1{1 minuto} other{{count} minutos}}",
+  "@minutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "start": "Empezar",
+  "settings": "Ajustes",
+  "activity": "Actividad",
+  "lastWeeks": "Últimas {weeks} semanas",
+  "@lastWeeks": {
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
+  "techniques": "Técnicas",
+  "starsAndNextReview": "Estrellas y próximo repaso",
+  "streak": "Racha",
+  "bestStreakDays": "Mejor: {count, plural, =1{1 día} other{{count} días}}",
+  "@bestStreakDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "correctTotal": "Aciertos",
+  "outOfExercises": "de {count} ejercicios",
+  "@outOfExercises": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "accuracy": "Precisión",
+  "withOrWithoutHints": "con o sin pistas",
+  "averageTime": "Tiempo medio",
+  "perCorrectAnswer": "por acierto",
+  "sprintChartSubtitle": "Aciertos por ronda · {summary}",
+  "@sprintChartSubtitle": {
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "sprintChartEmpty": "Juega tu primera ronda para empezar a medir tu velocidad.",
+  "sprintChartOneMore": "Una ronda más con la misma configuración y verás aquí tu evolución.",
+  "notPracticed": "Sin practicar",
+  "reviewToday": "repaso hoy",
+  "reviewTomorrow": "repaso mañana",
+  "reviewInDays": "repaso en {days} días",
+  "@reviewInDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "eraseTitle": "¿Borrar todo el progreso?",
+  "eraseBody": "Se eliminarán las estrellas, los repasos programados, las rachas y los récords. Esta acción no se puede deshacer.",
+  "cancel": "Cancelar",
+  "erase": "Borrar",
+  "progressErased": "Progreso borrado",
+  "appearance": "Apariencia",
+  "themeSystem": "Sistema",
+  "themeLight": "Claro",
+  "themeDark": "Oscuro",
+  "language": "Idioma",
+  "dailyGoal": "Objetivo diario",
+  "dailyGoalInfo": "Aciertos que quieres sumar cada día.",
+  "reminder": "Avisos",
+  "dailyReminder": "Recordatorio diario",
+  "reminderOn": "A las {time}, si ese día aún no has practicado",
+  "@reminderOn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderOff": "Un aviso al día para mantener la racha",
+  "reminderTime": "Hora",
+  "notificationsBlocked": "Las notificaciones de QuickCalc están desactivadas. Puedes activarlas en los ajustes del sistema.",
+  "vibration": "Vibración",
+  "vibrationInfo": "Al pulsar teclas y al acertar o fallar",
+  "about": "Acerca de",
+  "sourcesAndCredits": "Fuentes y créditos",
+  "licenses": "Licencias",
+  "licensesInfo": "Código abierto y tipografía Inter (SIL Open Font License)",
+  "eraseProgress": "Borrar el progreso",
+  "sourcesIntro": "Cada lección indica sus fuentes en la primera página; aquí están todas. Los métodos se han reescrito y comprobado uno a uno, y los ejercicios se generan en la propia app.",
+  "videos": "Vídeos",
+  "booksAndResearch": "Libros e investigación",
+  "websitesAndMaterials": "Webs y materiales didácticos",
+  "heatmapLabel": "Actividad de las últimas {weeks} semanas: {days} días con aciertos",
+  "@heatmapLabel": {
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "less": "Menos",
+  "more": "Más",
+  "tapADay": "Toca un día",
+  "noPractice": "Sin práctica",
+  "correctAnswers": "{count, plural, =1{1 acierto} other{{count} aciertos}}",
+  "@correctAnswers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trendLabel": "Evolución de {rounds} rondas. Última: {last} aciertos. Récord: {best}.",
+  "@trendLabel": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      },
+      "last": {
+        "type": "int"
+      },
+      "best": {
+        "type": "int"
+      }
+    }
+  },
+  "inLastRound": "en la última ronda",
+  "correctOn": "aciertos · {date}",
+  "@correctOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "emptyAnswer": "Respuesta vacía",
+  "yourAnswer": "Tu respuesta: {text}",
+  "@yourAnswer": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "correctAnswer": "Respuesta correcta",
+  "correct": "Correcto",
+  "deleteKey": "Borrar",
+  "decimalKey": "Coma decimal",
+  "reminderChannel": "Recordatorios",
+  "reminderChannelInfo": "Un aviso diario para practicar",
+  "reminderTitle1": "Hora de practicar",
+  "reminderBody1": "Diez ejercicios de cálculo mental te llevan unos dos minutos.",
+  "reminderTitle2": "¿Una ronda contrarreloj?",
+  "reminderBody2": "Un minuto de cuentas para mantener la agilidad.",
+  "reminderTitle3": "Tus repasos te esperan",
+  "reminderBody3": "Repasar a intervalos ayuda a no olvidar las técnicas."
+}
