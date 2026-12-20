@@ -3,6 +3,7 @@
 Usage: python3 tool/make_icon.py assets/icon android/app/src/main/res
 then: dart run flutter_launcher_icons
 """
+import math
 import os
 import sys
 
@@ -31,22 +32,37 @@ def line(d, x0, y0, x1, y1, w, color):
         d.ellipse([x - w / 2, y - w / 2, x + w / 2, y + w / 2], fill=color)
 
 def mark(size, scale=1.0, mono=False):
-    """A bold multiplication sign with three speed lines, transparent canvas."""
+    """A bold multiplication sign with three speed lines, transparent canvas.
+
+    Design units are relative to the crossing of the sign. The arms run at
+    45 degrees with a half-width of 46 and the lines are 48 wide. The middle
+    line reaches into the wedge between the two left arms and stops 44 units
+    short of them, so it stays separate even at notification size.
+    """
     S = size * SS
     img = Image.new('RGBA', (S, S), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     u = S / 1024 * scale
-    # The group spans 720 units; centre it, nudged right because the sign weighs more.
-    cx, cy = S / 2 + 150 * u, S / 2
-    a = 150 * u
+    a, arm_half, lw, gap = 150, 46, 48, 44
+    outer_end = -a - 120
+    mid_end = -(arm_half + lw / 2 + gap) * math.sqrt(2)
+    lines = [
+        (-110, outer_end - 150, outer_end),
+        (0, outer_end - 200, mid_end),
+        (110, outer_end - 150, outer_end),
+    ]
+    # Centre the group, nudged 10 units left so the heavier sign sits centrally.
+    left = min(x0 for _, x0, _ in lines) - lw / 2
+    right = a + arm_half
+    cx = S / 2 - ((left + right) / 2 + 10) * u
+    cy = S / 2
     white = WHITE + (255,)
     gold = white if mono else GOLD + (255,)
-    x1 = cx - a - 120 * u
-    for dy, ln in [(-110, 150), (0, 230), (110, 150)]:
-        line(d, x1 - ln * u, cy + dy * u, x1, cy + dy * u, round(48 * u), gold)
-    sw = round(92 * u)
-    line(d, cx - a, cy - a, cx + a, cy + a, sw, white)
-    line(d, cx - a, cy + a, cx + a, cy - a, sw, white)
+    for dy, x0, x1 in lines:
+        line(d, cx + x0 * u, cy + dy * u, cx + x1 * u, cy + dy * u, round(lw * u), gold)
+    sw = round(2 * arm_half * u)
+    line(d, cx - a * u, cy - a * u, cx + a * u, cy + a * u, sw, white)
+    line(d, cx - a * u, cy + a * u, cx + a * u, cy - a * u, sw, white)
     return img.resize((size, size), Image.LANCZOS)
 
 def full_icon(size=1024):
